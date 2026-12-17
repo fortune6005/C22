@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ブログ一覧</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<body>
+  <h1>ブログ一覧</h1>
+
+  <!-- res.render("index", ...) で受け取った記事を1件ずつ表示する -->
+  <% for (let i = 0; i < posts.length; i++) { %>
+    <div class="card">
+      <h2><%= posts[i].title %></h2>
+      <!-- 日付の文字列から先頭10文字を取り出して表示する -->
+      <p class="post-date">投稿日：<%= posts[i].publishedOn.toISOString().slice(0, 10) %></p>
+      <p><%= posts[i].content %></p>
+    </div>
+  <% } %>
+
+  <!-- POST /posts で入力値を送る。各入力欄の name が req.body の項目名になる -->
+  <form action="/posts" method="POST">
+    <p>タイトル <input type="text" name="title" required></p>
+    <p>投稿日 <input type="date" name="publishedOn" required></p>
+    <p>内容 <textarea name="content" required></textarea></p>
+    <button type="submit">投稿する</button>
+  </form>
+  <!-- POST /search で検索語を送り、ルート側で req.body.keyword として受け取る -->
+  <form action="/search" method="POST">
+    <p>キーワード <input type="text" name="keyword" required></p>
+    <button type="submit">検索する</button>
+  </form>
+</body>
+</html>

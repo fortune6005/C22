@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>検索結果</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+  <h1>検索結果</h1>
+
+  <!-- postsはroutes/index.jsのres.render("search", ...)から受け取った検索結果 -->
+  <% if (posts.length === 0) { %>
+    <p>該当する記事
+      はありません。</p>
+  <% } %>
+
+  <!-- 検索結果を1件ずつ取り出し、タイトル・投稿日・本文をHTMLに入れる　-->
+  <% for (let i = 0; i < posts.length; i++) { %>
+    <div class="card">
+      <h2><%= posts[i].title %></h2>
+      <p>投稿日：<%= posts[i].publishedOn %></p>
+      <p><%= posts[i].content %></p>
+    </div>
+  <% } %>
+
+<!-- 戻るボタンを押すと、ブラウザがGET /を送り、router.get("/")が動く  -->
+  <form action="/" method="GET">
+    <button type="submit">メインページへ戻る</button>
+  </form>
+</body>
+</html>
